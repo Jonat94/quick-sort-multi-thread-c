@@ -1,0 +1,23 @@
+
+Écrire un programme multithreads avec des structures de données synchronisées. 
+
+Détecter et gérer la terminaison d'un programme multithread complexe. 
+
+Utilisez les files de messages POSIX pour gérer la file de tâche, ainsi vous n'aurez pas à gérer le verrouillage de la structure.
+En utilisant un sémaphore pour le compteur partagé, vous n'aurez pas non plus à gérer son verrouillage.
+
+L'algorithme quicksort vous est fourni dans le fichier quicksort. c. 
+
+Écrivez un quicksort multithreads sur le schéma suivant : 
+Le tableau à trier est partagé entre n threads.
+Une file de tâches est aussi partagée, une tâche correspond aux bornes d'un sous-tableau à trier. 
+Chaque thread prend une tâche dans la file, partitionne le sous-tableau correspondant, puis replace les deux sous-tableaux résultants dans la file s'ils contiennent au moins deux éléments. 
+La principale difficulté est de détecter la fin du tri, et on ne peut pas s'appuyer sur la file de tâches pour ça. En effet, elle peut être vide pendant que des threads sont en train de partitionner des sous-tableaux. 
+
+À la place : 
+Le programme déclare un sémaphore initialisé au nombre de valeurs à trier (la taille du tableau). 
+Le programme déclare aussi un condition pthread_cond_t qu'il attend une fois les threads créés.
+Pour chaque sous-tableau résultant d'un partitionnement et ne contenant qu'un seul élément (qui ne sera donc pas remis dans la file de tâches), le thread décrémente le sémaphore.
+Si le sémaphore tombe à zéro (voir sem_getvalue), c'est que le tableau est trié, le thread qui l'a mis à zéro appelle pthread_cond_signal, pour débloquer le programme.
+
+quand le programme est débloqué, il arrête chaque threads avec pthread_cancel et l'attend avec pthread_join. 

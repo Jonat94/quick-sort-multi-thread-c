@@ -1,0 +1,12 @@
+Creer plusieur thread avec une boucle
+thraead avec dynamiue
+afficher le table et liberer les
+
+queue 
+chaque pid  ecris dans la queue.
+
+semaphore.
+
+integrer le quicksort.
+
+
